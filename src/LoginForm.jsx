@@ -2,12 +2,14 @@ import { useState } from "react";
 import "./LoginForm.css";
 
 function LoginForm() {
-  const [Email, setEmail] = useState("");
-  const [Password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleLogin = (e) => {
     e.preventDefault();
-    //   alert(`Email: ${email}\nPassword: ${password}`);
+    alert("Login Successful");
+    setEmail("");
+    setPassword("");
   };
 
   return (
@@ -18,21 +20,19 @@ function LoginForm() {
           <input
             type="text"
             placeholder="Enter Email"
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
 
           <input
             type="text"
             placeholder="Enter Password"
-            onChange={(e) => {
-              setPassword(e.target.value);
-            }}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
-        </form>
 
-        <button type="submit" onClick={() => {}}>
-          Login
-        </button>
+          <button type="submit">Login</button>
+        </form>
       </div>
     </>
   );
